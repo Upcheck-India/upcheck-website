@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { PlayCircle } from "lucide-react";
@@ -63,7 +63,7 @@ export default function HeroSection() {
       {/* Dark Overlay (50% opacity) */}
       <div className="absolute inset-0 bg-black/50 z-10" />
 
-      {/* UpCheck Blue Tint Overlay (15% opacity) */}
+      {/* Upcheck Blue Tint Overlay (15% opacity) */}
       <div className="absolute inset-0 bg-[#00C9E4]/15 z-10" />
 
       {/* White gradient bottom overlay to blend into the next white section */}

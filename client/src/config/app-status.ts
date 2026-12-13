@@ -36,7 +36,7 @@ export const APP_CONFIG: AppConfigType = {
   features: [
     {
       title: "Real-time Pond Alerts",
-      description: "Instant push notifications for critical pH drops, low DO, and molting cycles.",
+      description: "Instant alerts for abnormal water readings, such as low dissolved oxygen.",
     },
     {
       title: "Biomass & Feed Calculator",

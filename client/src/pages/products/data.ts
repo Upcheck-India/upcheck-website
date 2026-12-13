@@ -43,10 +43,9 @@ export const detailedSections = [
     name: "Feed Advisor",
     icon: IconFeedTray,
     description:
-      "How much to feed today, adjusted for tray residue, water conditions and molt stage. Where the readings are thin the advisor returns a range instead of a falsely precise number, and says what to go and measure.",
+      "How much to feed today, adjusted for tray residue and water conditions. Where the readings are thin the advisor returns a range instead of a falsely precise number, and says what to go and measure.",
     points: [
       "Tray-residue adjusted, so uneaten feed stops becoming ammonia",
-      "Lunar molt windows factored into the daily ration",
       "States what each recommendation was computed from",
     ],
   },
@@ -90,7 +89,7 @@ export const reasons = [
   {
     title: "It speaks the shrimp belt's languages",
     description:
-      "Every screen, label and warning exists in six languages — English, Hindi, Bengali, Tamil, Telugu and Odia. The person who walks the pond bank at dawn is rarely the person who reads English.",
+      "The Neerani app supports seven languages: English, Hindi, Bengali, Tamil, Telugu, Odia and Arabic. The person who walks the pond bank at dawn is rarely the person who reads English.",
     icon: IconLanguages,
   },
   {
@@ -131,7 +130,7 @@ export const flowNodes = [
     step: "04",
     icon: IconPhoneApp,
     title: "In your hand",
-    text: "Neerani turns the record into alerts and guidance — offline at the pond bank, in six languages.",
+    text: "Neerani turns the record into alerts and guidance — offline at the pond bank, with support for seven app languages.",
   },
 ];
 

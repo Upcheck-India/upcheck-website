@@ -1,4 +1,6 @@
 import { Switch, Route } from "wouter";
+import { useEffect, useRef } from "react";
+import { useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -54,6 +56,67 @@ function Router() {
   );
 }
 
+function ScrollManager() {
+  const [location] = useLocation();
+  const isPopNavigation = useRef(false);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      isPopNavigation.current = true;
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash) {
+      const scrollToHash = () => {
+        const element = document.getElementById(decodeURIComponent(hash.slice(1)));
+        if (element) {
+          element.scrollIntoView({ block: "start" });
+        }
+      };
+
+      const frame = window.requestAnimationFrame(scrollToHash);
+      isPopNavigation.current = false;
+      return () => window.cancelAnimationFrame(frame);
+    }
+
+    if (isPopNavigation.current) {
+      isPopNavigation.current = false;
+      return;
+    }
+
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [location]);
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash;
+      if (!hash) {
+        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+        return;
+      }
+
+      const element = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (element) {
+        element.scrollIntoView({ block: "start" });
+      }
+    };
+
+    window.addEventListener("hashchange", handleHashChange);
+    if (window.location.hash) {
+      handleHashChange();
+    }
+
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
+
+  return null;
+}
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
@@ -61,6 +124,7 @@ function App() {
         <LanguageProvider>
           <TooltipProvider>
             <RouteMeta />
+            <ScrollManager />
             <Analytics />
             <Toaster />
             <Router />

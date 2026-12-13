@@ -19,7 +19,7 @@ const plans = [
       "Workforce, tasks, inventory and finance",
       "Harvest planning, calculators and simulators",
       "Feed advisor and disease symptom checker",
-      "Exports, offline use, six languages",
+      "Exports, offline use, seven app languages",
     ],
   },
   {

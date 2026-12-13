@@ -1,4 +1,4 @@
-import { useRef } from "react";
+﻿import { useRef } from "react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -184,10 +184,10 @@ export default function Products() {
                     Software
                   </Badge>
                   <h3 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 leading-tight">
-                    UpCheck Mobile Application
+                    Upcheck Mobile Application
                   </h3>
                   <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-medium">
-                    Neerani is where the whole farm is recorded: water readings, feed by meal, tray leftovers, deaths, treatments, stock and money. It works without signal at the pond bank, in six languages, and turns the record into feeding guidance and disease-risk checks that show what they were worked out from. Once Neero ships, its readings will flow into the same app.
+                    Neerani is where the whole farm is recorded: water readings, feed by meal, tray leftovers, deaths, treatments, stock and money. It works without signal at the pond bank, with support for seven app languages, and turns the record into feeding guidance and disease-risk checks that show what they were worked out from. Once Neero ships, its readings will flow into the same app.
                   </p>
 
                   <div className="space-y-3 pt-2">
@@ -230,7 +230,7 @@ export default function Products() {
                       </div>
                       <img
                         src={appScreenshotImg}
-                        alt="UpCheck Mobile Application Interface"
+                        alt="Upcheck Mobile Application Interface"
                         className="w-full h-full object-cover object-top"
                       />
                       <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent pointer-events-none z-20" />
@@ -472,7 +472,7 @@ export default function Products() {
                     Transforming Every Pond into Actionable Insights
                   </h3>
                   <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-medium">
-                    UpCheck continuously collects and analyzes critical pond data through its solar-powered IoT device,
+                    Upcheck continuously collects and analyzes critical pond data through its solar-powered IoT device,
                     enabling farmers to monitor pond health, optimize operations, and make smarter decisions. Our
                     intelligent tracking system works silently in the background, providing real-time insights that improve
                     productivity and reduce farming risks.

@@ -1,6 +1,7 @@
 import HeroSection from "@/components/HeroSection";
 import ProblemsScrollytelling from "@/components/ProblemsScrollytelling";
 import SolutionSection from "@/components/SolutionSection";
+import AppSection from "@/components/AppSection";
 import NeeroHardwareSection from "@/components/NeeroHardwareSection";
 import PricingSection from "@/components/PricingSection";
 import WelfareSection from "@/components/WelfareSection";
@@ -16,6 +17,7 @@ export default function Home() {
         <HeroSection />
         <ProblemsScrollytelling />
         <SolutionSection />
+        <AppSection />
         <NeeroHardwareSection />
         <WelfareSection />
         <PricingSection />

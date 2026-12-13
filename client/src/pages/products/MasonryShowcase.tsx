@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+﻿import { ArrowRight } from "lucide-react";
 import { IconWaterDrop } from "@/components/icons";
 import PremiumCard from "./PremiumCard";
 import {
@@ -29,7 +29,7 @@ export default function MasonryShowcase() {
               Why Choose Upcheck?
             </h3>
             <p className="text-slate-500 text-sm md:text-base max-w-xl mx-auto font-medium leading-relaxed">
-              Discover how UpCheck transforms every pond into a connected, intelligent aquaculture ecosystem.
+              Discover how Upcheck transforms every pond into a connected, intelligent aquaculture ecosystem.
             </p>
           </div>
 
@@ -97,7 +97,7 @@ export default function MasonryShowcase() {
             <div className="js-masonry-card relative rounded-[24px] overflow-hidden group shadow-md hover:shadow-2xl border border-slate-200/80 hover:border-[#00C9E4]/70 h-[444px] cursor-pointer md:col-span-1 md:row-span-2 transition-all duration-400 ease-out hover:-translate-y-1.5 hover:scale-[1.015]">
               <img
                 src={aquaculturePensImg}
-                alt="UpCheck Aquaculture Site"
+                alt="Upcheck Aquaculture Site"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/40 to-slate-950/20 z-10 transition-opacity duration-500 group-hover:opacity-90" />

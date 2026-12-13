@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -137,7 +137,7 @@ export default function Contact() {
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
             className="text-lg md:text-xl text-white/95 max-w-2xl mx-auto leading-relaxed font-semibold"
           >
-            We're here to support your aquaculture journey. Whether you have questions about UpCheck, need technical assistance, or are interested in collaborating, our team is ready to help.
+            We're here to support your aquaculture journey. Whether you have questions about Upcheck, need technical assistance, or are interested in collaborating, our team is ready to help.
           </motion.p>
 
           <motion.div
@@ -196,7 +196,7 @@ export default function Contact() {
                 </div>
                 <div className="text-left">
                   <h4 className="font-extrabold text-slate-400 dark:text-slate-500 mb-1 text-xs tracking-wider uppercase">Visit Us</h4>
-                  <p className="text-base text-slate-900 dark:text-slate-100 font-extrabold">UpCheck Team</p>
+                  <p className="text-base text-slate-900 dark:text-slate-100 font-extrabold">Upcheck Team</p>
                   <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">Chennai, Tamil Nadu, India</p>
                 </div>
               </motion.div>

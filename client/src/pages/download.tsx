@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -111,7 +111,7 @@ export default function DownloadPage() {
                     </span>
                   </h1>
                   <p className="text-base sm:text-lg text-white/95 leading-relaxed font-medium max-w-2xl drop-shadow-xs">
-                    Connect directly to your floating pond sensors. Get instant low pH & DO alerts, track molting windows, and calculate feeding amounts in real time.
+                    Record pond water, feed, growth, health and money in one place. Work offline at the pond bank and keep the farm record moving when mobile signal returns.
                   </p>
                 </div>
 
@@ -292,7 +292,7 @@ export default function DownloadPage() {
       {/* Slim Footer Row */}
       <footer className="relative z-20 w-full px-6 py-2.5 md:px-12 border-t border-white/20 bg-slate-950/20 backdrop-blur-sm flex items-center justify-between text-[11px] text-white/80 shrink-0 font-medium">
         <div className="flex items-center gap-3">
-          <span>© 2026 UpCheck Technologies</span>
+          <span>© 2026 Upcheck Technologies Private Limited</span>
           <span className="hidden sm:inline text-white/30">•</span>
           <span className="hidden sm:inline">Aquaculture IoT & Farm Intelligence</span>
         </div>

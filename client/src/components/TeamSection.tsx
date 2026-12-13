@@ -1,4 +1,4 @@
-import { motion, useInView } from "framer-motion";
+﻿import { motion, useInView } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useRef } from "react";
@@ -46,7 +46,7 @@ export default function TeamSection() {
             Our Team
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto" data-testid="text-team-subtitle">
-            Meet the passionate individuals behind UpCheck
+            Meet the passionate individuals behind Upcheck
           </p>
         </motion.div>
 
