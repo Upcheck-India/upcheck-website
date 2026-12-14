@@ -42,7 +42,7 @@ export const ROUTES: Record<string, RouteMetadata> = {
   "/download": {
     title: "Get Neerani — free on Google Play · Upcheck",
     description:
-      "Neerani, the shrimp farm manager app, is now available on Google Play. Free to download on Android — works offline at the pond bank, with support for seven app languages.",
+      "Neerani, the shrimp farm manager app, is available on Google Play. Free to download on Android — works offline at the pond bank, with support for six app languages.",
     canonical: `${SITE_ORIGIN}/download`,
     ogImage: DEFAULT_OG_IMAGE,
     lastmod: "2026-03-01",
@@ -50,7 +50,7 @@ export const ROUTES: Record<string, RouteMetadata> = {
   "/app": {
     title: "Get Neerani — free on Google Play · Upcheck",
     description:
-      "Neerani, the shrimp farm manager app, is now available on Google Play. Free to download on Android — works offline at the pond bank, with support for seven app languages.",
+      "Neerani, the shrimp farm manager app, is available on Google Play. Free to download on Android — works offline at the pond bank, with support for six app languages.",
     canonical: `${SITE_ORIGIN}/download`,
     ogImage: DEFAULT_OG_IMAGE,
     lastmod: "2026-03-01",

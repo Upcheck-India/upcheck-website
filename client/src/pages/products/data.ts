@@ -1,4 +1,4 @@
-import {
+﻿import {
   IconPond,
   IconFeedTray,
   IconRupee,
@@ -29,67 +29,94 @@ export const traceabilityPlaceholderImg = "/attached_assets/traceability-placeho
 
 export const detailedSections = [
   {
-    name: "Pond Monitoring & Daily Log",
+    name: "Pond, Crop & Daily Records",
     icon: IconPond,
     description:
-      "Every pond's working record in one place — dissolved oxygen, pH, temperature and salinity, feed given by meal, tray residue, mortality and treatments. A multi-pond grid lets one person log the whole farm in a single morning round.",
+      "Keep every pond and crop cycle in one place: water quality, feed, mortality and treatments. Log several ponds in one pass during the morning round.",
     points: [
-      "Log the whole farm in one pass, not pond by pond",
+      "Water quality, feed meals and mortality",
+      "Morning rounds across several ponds",
       "Works offline at the pond bank and syncs when signal returns",
-      "Weekly chemistry, plankton and Vibrio counts in the same record",
+      "Cycle, pond and treatment records kept together",
     ],
   },
   {
-    name: "Feed Advisor",
+    name: "Growth & Feed Guidance",
     icon: IconFeedTray,
     description:
-      "How much to feed today, adjusted for tray residue and water conditions. Where the readings are thin the advisor returns a range instead of a falsely precise number, and says what to go and measure.",
+      "Record growth and feeding, then use the current pond conditions and tray residue to make day-to-day feed decisions.",
     points: [
-      "Tray-residue adjusted, so uneaten feed stops becoming ammonia",
-      "States what each recommendation was computed from",
+      "Sample body weight and growth",
+      "Tray-residue and water-condition guidance",
+      "Where information is thin, the app asks for another measurement",
     ],
   },
   {
-    name: "Cycle Economics & Reckoning",
+    name: "Health & Harvest Decisions",
     icon: IconRupee,
     description:
-      "Feed conversion ratio, survival rate, cost per kilo, break-even count band, margin and return — computed from the record you kept all cycle, not estimated in a spreadsheet after harvest.",
+      "Bring health observations and risk signals into practical decisions for treatments, aeration and harvest timing.",
     points: [
-      "Costs and feed attributed to the crop, not the farm in general",
-      "Break-even priced against count bands, the way buyers actually pay",
-      "Dealer credit tracked as a balance instead of remembered",
+      "Disease encyclopedia and symptom-based checks",
+      "Water, health and mortality risk alerts",
+      "Aeration and harvest timing guidance",
+      "Recommendations are not a substitute for expert advice",
     ],
   },
   {
-    name: "Disease Risk & Responsible Treatment",
+    name: "Money & Farm Operations",
     icon: IconShrimp,
     description:
-      "A symptom checker that ranks likely causes from what you can actually see — on the animal, in its behaviour, in the water — instead of a guess from a WhatsApp group. Paired with a banned-substance warning at the moment a treatment is recorded.",
+      "Manage farm costs and income, keep track of stock, and coordinate work between owners, managers and workers.",
     points: [
-      "Ranked candidates from observable signs, not a single guess",
-      "Warns on export-banned substances before they go in the water",
-      "Treatment history kept per pond for audit and certification",
+      "Expenses, income, dealer credit and cycle profitability",
+      "Inventory and low-stock alerts",
+      "Tasks, attendance and role-based access",
+      "Reports and records can be exported",
     ],
   },
 ];
 
 // Everything else in the app, beyond the four headline workflows above.
 export const alsoInNeerani = [
-  { title: "Daily and feed logs", text: "The morning round and every meal, logged pond by pond or across the farm in one pass." },
-  { title: "Alerts on the home screen", text: "Anything abnormal shows up plainly the moment the app opens, not buried in a chart." },
-  { title: "Workforce and tasks", text: "Assign jobs, track attendance, and have a manager verify the work was done." },
-  { title: "Inventory", text: "Feed, chemicals and probiotics drawn down as they are used, flagged before they run out." },
-  { title: "Finance", text: "Expenses and income by pond and crop, plus the credit taken from feed dealers." },
-  { title: "Harvest planning and records", text: "Partial and final harvests, count per kilo, buyer and price, planned ahead and logged after." },
-  { title: "Calculators and simulators", text: "Change feed rate, price or stocking density and see the effect on profit before committing." },
-  { title: "Exports", text: "The farm record leaves the app in a file an accountant, buyer or certifier can read." },
+  { title: "Daily logging", text: "Water, feed meals, mortality and treatments stay attached to the right pond and crop cycle." },
+  { title: "Abnormal-reading alerts", text: "Important water and health changes are surfaced for follow-up rather than buried in charts." },
+  { title: "Workforce and tasks", text: "Assign work, verify completion and keep attendance and leave records." },
+  { title: "Inventory", text: "Track feed, chemicals and probiotics and receive low-stock warnings." },
+  { title: "Money and dealer credit", text: "Record income and expenses and track dealer credit, due dates and repayments." },
+  { title: "Harvest planning", text: "Compare whether holding a crop longer is worth the remaining feed and risk." },
+  { title: "What-if calculators", text: "Model changes to feed, stocking or price before committing." },
+  { title: "Exports", text: "Share selected farm, pond, money, team and cycle records in useful file formats." },
+];
+
+export const neeraniReviewFeatures = [
+  {
+    title: "News and market information",
+    text: "Searchable news, regional shrimp price information and offline bookmarks have been developed, but the Android release must be confirmed before they are presented as available.",
+  },
+  {
+    title: "Photo gallery",
+    text: "Role-scoped photo browsing, sorting and downloads are merged development work. Device and release checks are still required.",
+  },
+  {
+    title: "Advanced inventory views",
+    text: "Individual and combined farm inventory views and restocking improvements need release verification.",
+  },
+  {
+    title: "Arabic",
+    text: "Arabic is selectable in development, but the current public app listing advertises six languages. Do not publish Arabic as available until the store build confirms it.",
+  },
+  {
+    title: "Announcements and farm sections",
+    text: "Targeted announcements and farm-section permissions have backend or branch-level work. They are not confirmed public Android features.",
+  },
 ];
 
 export const reasons = [
   {
     title: "It speaks the shrimp belt's languages",
     description:
-      "The Neerani app supports seven languages: English, Hindi, Bengali, Tamil, Telugu, Odia and Arabic. The person who walks the pond bank at dawn is rarely the person who reads English.",
+      "The public Neerani app supports six languages: English, Hindi, Bengali, Tamil, Telugu and Odia. The person who walks the pond bank at dawn does not need to rely on English.",
     icon: IconLanguages,
   },
   {
@@ -130,7 +157,7 @@ export const flowNodes = [
     step: "04",
     icon: IconPhoneApp,
     title: "In your hand",
-    text: "Neerani turns the record into alerts and guidance — offline at the pond bank, with support for seven app languages.",
+    text: "Neerani turns the record into alerts and guidance — offline at the pond bank, with support for six app languages.",
   },
 ];
 

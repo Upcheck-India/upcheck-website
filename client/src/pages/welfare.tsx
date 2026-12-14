@@ -134,7 +134,7 @@ const chapters: Chapter[] = [
         risk:
           "The person doing the morning round is rarely the person who reads English, so written instructions and warnings often don't reach them.",
         response:
-          "The Neerani app supports English, Hindi, Bengali, Tamil, Telugu, Odia and Arabic.",
+          "The public Neerani app supports English, Hindi, Bengali, Tamil, Telugu and Odia.",
         status: "today",
         measure: "Share of daily logs completed by field staff",
       },

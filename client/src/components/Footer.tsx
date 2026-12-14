@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { useState } from "react";
 import { Check, Instagram, Linkedin, Youtube } from "lucide-react";
 import { Link } from "wouter";
+import { SOCIAL_LINKS } from "@/config/social-links";
 
 const logoUrl = "/attached_assets/upcheck-logo.png";
 
@@ -58,7 +59,7 @@ export default function Footer() {
               <h4 className="text-sm font-semibold mb-3" data-testid="text-footer-follow">Follow Us</h4>
               <div className="flex items-center gap-3">
                 <a
-                  href="https://www.linkedin.com/company/upcheck-india/"
+                  href={SOCIAL_LINKS.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Follow Upcheck on LinkedIn"
@@ -70,7 +71,7 @@ export default function Footer() {
                   <span className="sr-only">LinkedIn</span>
                 </a>
                 <a
-                  href="https://www.instagram.com/upcheck_india/"
+                  href={SOCIAL_LINKS.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Follow Upcheck on Instagram"
@@ -82,7 +83,7 @@ export default function Footer() {
                   <span className="sr-only">Instagram</span>
                 </a>
                 <a
-                  href="https://x.com/utpl4tech"
+                  href={SOCIAL_LINKS.x}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Follow Upcheck on X"
@@ -94,7 +95,7 @@ export default function Footer() {
                   <span className="sr-only">X</span>
                 </a>
                 <a
-                  href="https://youtube.com/@utpl-yt"
+                  href={SOCIAL_LINKS.youtube}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Follow Upcheck on YouTube"

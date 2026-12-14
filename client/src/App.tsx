@@ -59,10 +59,24 @@ function Router() {
 function ScrollManager() {
   const [location] = useLocation();
   const isPopNavigation = useRef(false);
+  const routePositions = useRef(new Map<string, number>());
 
   useEffect(() => {
     const handlePopState = () => {
       isPopNavigation.current = true;
+      const key = `${window.location.pathname}${window.location.search}`;
+      const savedValue = window.sessionStorage.getItem(`scroll:${key}`);
+      if (savedValue !== null) {
+        const savedPosition = Number(savedValue);
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            window.scrollTo({ top: savedPosition, left: 0, behavior: "auto" });
+          });
+          window.setTimeout(() => {
+            window.scrollTo({ top: savedPosition, left: 0, behavior: "auto" });
+          }, 100);
+        });
+      }
     };
 
     window.addEventListener("popstate", handlePopState);
@@ -70,40 +84,141 @@ function ScrollManager() {
   }, []);
 
   useEffect(() => {
+    const rememberPosition = () => {
+      if (window.location.hash) return;
+      const key = `${window.location.pathname}${window.location.search}`;
+      routePositions.current.set(key, window.scrollY);
+      window.sessionStorage.setItem(`scroll:${key}`, String(window.scrollY));
+    };
+
+    const rememberBeforeLinkNavigation = (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>('a[href^="/"]');
+      if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (window.location.hash) return;
+      const key = `${window.location.pathname}${window.location.search}`;
+      routePositions.current.set(key, window.scrollY);
+      window.sessionStorage.setItem(`scroll:${key}`, String(window.scrollY));
+    };
+
+    window.addEventListener("scroll", rememberPosition, { passive: true });
+    document.addEventListener("click", rememberBeforeLinkNavigation, true);
+    return () => {
+      window.removeEventListener("scroll", rememberPosition);
+      document.removeEventListener("click", rememberBeforeLinkNavigation, true);
+    };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      const [routePath] = location.split(/[?#]/);
+      if (routePath && !window.location.hash) {
+        routePositions.current.set(routePath, window.scrollY);
+        window.sessionStorage.setItem(`scroll:${routePath}`, String(window.scrollY));
+      }
+    };
+  }, [location]);
+
+  useEffect(() => {
     const hash = window.location.hash;
+    const routeKey = `${window.location.pathname}${window.location.search}`;
+
     if (hash) {
-      const scrollToHash = () => {
-        const element = document.getElementById(decodeURIComponent(hash.slice(1)));
-        if (element) {
-          element.scrollIntoView({ block: "start" });
+      const frames: number[] = [];
+      const scrollToHash = (attempt = 0) => {
+        let id: string;
+        try {
+          id = decodeURIComponent(hash.slice(1));
+        } catch {
+          window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+          isPopNavigation.current = false;
+          return;
         }
+
+        if (!id) {
+          window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+          isPopNavigation.current = false;
+          return;
+        }
+
+        const element = document.getElementById(id);
+        if (element) {
+          const header = document.querySelector<HTMLElement>("[data-testid='header-navigation']");
+          const headerOffset = header?.getBoundingClientRect().height ?? 0;
+          const top = Math.max(0, element.getBoundingClientRect().top + window.scrollY - headerOffset - 16);
+          window.scrollTo({ top, left: 0, behavior: "auto" });
+        } else if (attempt < 4) {
+          frames.push(window.requestAnimationFrame(() => scrollToHash(attempt + 1)));
+        } else {
+          window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+        }
+        isPopNavigation.current = false;
       };
 
-      const frame = window.requestAnimationFrame(scrollToHash);
-      isPopNavigation.current = false;
-      return () => window.cancelAnimationFrame(frame);
+      frames.push(window.requestAnimationFrame(() => scrollToHash()));
+      frames.push(window.requestAnimationFrame(() => window.requestAnimationFrame(() => scrollToHash())));
+      return () => frames.forEach((frame) => window.cancelAnimationFrame(frame));
     }
 
     if (isPopNavigation.current) {
+      const savedValue = routePositions.current.get(routeKey)
+        ?? window.sessionStorage.getItem(`scroll:${routeKey}`);
+      const savedPosition = savedValue !== undefined && savedValue !== null
+        ? Number(savedValue)
+        : undefined;
       isPopNavigation.current = false;
+      if (savedPosition !== undefined) {
+        const frame = window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            window.scrollTo({ top: savedPosition, left: 0, behavior: "auto" });
+          });
+          window.setTimeout(() => {
+            window.scrollTo({ top: savedPosition, left: 0, behavior: "auto" });
+          }, 50);
+        });
+        return () => window.cancelAnimationFrame(frame);
+      }
       return;
     }
 
-    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    const frame = window.requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, [location]);
 
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash;
       if (!hash) {
-        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+        if (!isPopNavigation.current) {
+          window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+        }
         return;
       }
 
-      const element = document.getElementById(decodeURIComponent(hash.slice(1)));
-      if (element) {
-        element.scrollIntoView({ block: "start" });
+      let id: string;
+      try {
+        id = decodeURIComponent(hash.slice(1));
+      } catch {
+        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+        return;
       }
+      if (!id) return;
+
+      const scrollToHash = (attempt = 0) => {
+        const element = document.getElementById(id);
+        if (element) {
+          const header = document.querySelector<HTMLElement>("[data-testid='header-navigation']");
+          const headerOffset = header?.getBoundingClientRect().height ?? 0;
+          const top = Math.max(0, element.getBoundingClientRect().top + window.scrollY - headerOffset - 16);
+          window.scrollTo({ top, left: 0, behavior: "auto" });
+        } else if (attempt < 4) {
+          window.requestAnimationFrame(() => scrollToHash(attempt + 1));
+        }
+      };
+
+      window.requestAnimationFrame(() => scrollToHash());
     };
 
     window.addEventListener("hashchange", handleHashChange);

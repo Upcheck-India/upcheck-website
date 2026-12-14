@@ -35,8 +35,8 @@ export const APP_CONFIG: AppConfigType = {
   expectedRelease: "Now publicly available on Google Play",
   features: [
     {
-      title: "Real-time Pond Alerts",
-      description: "Instant alerts for abnormal water readings, such as low dissolved oxygen.",
+      title: "Pond Alerts",
+      description: "Alerts for abnormal water readings and health risks that need follow-up.",
     },
     {
       title: "Biomass & Feed Calculator",
@@ -48,7 +48,7 @@ export const APP_CONFIG: AppConfigType = {
     },
     {
       title: "Offline Sync Mode",
-      description: "Log farm records and check sensor logs even with patchy pond network connectivity.",
+      description: "Log pond records when network coverage is patchy and sync when a connection returns.",
     },
   ],
 };

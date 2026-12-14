@@ -2,9 +2,10 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Clock } from "lucide-react";
+import { ArrowLeft, Clock, Instagram, Linkedin, Youtube } from "lucide-react";
 import { FaGooglePlay } from "react-icons/fa";
 import { IS_APP_LAUNCHED, APP_CONFIG } from "@/config/app-status";
+import { SOCIAL_LINKS } from "@/config/social-links";
 
 const appScreenImg = "/attached_assets/upcheck-farm-app.jpg";
 const logoUrl = "/attached_assets/upcheck-logo.png";
@@ -222,21 +223,23 @@ export default function DownloadPage() {
                   </div>
 
                   <div className="pt-3 border-t border-white/20 flex flex-wrap items-center gap-3">
-                    <a href="/contact?subject=demo">
                       <Button
+                        asChild
                         className="h-10 px-5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 text-xs font-bold shadow-md cursor-pointer"
                       >
+                      <a href="/contact?subject=demo">
                         Request beta access
+                      </a>
                       </Button>
-                    </a>
-                    <Link href="/products">
                       <Button
+                        asChild
                         variant="outline"
                         className="h-10 px-5 rounded-xl bg-white/10 hover:bg-white/20 border-white/30 text-white text-xs font-bold cursor-pointer"
                       >
+                      <Link href="/products">
                         Explore Products
+                      </Link>
                       </Button>
-                    </Link>
                   </div>
                 </div>
               </motion.div>
@@ -290,14 +293,53 @@ export default function DownloadPage() {
       </main>
 
       {/* Slim Footer Row */}
-      <footer className="relative z-20 w-full px-6 py-2.5 md:px-12 border-t border-white/20 bg-slate-950/20 backdrop-blur-sm flex items-center justify-between text-[11px] text-white/80 shrink-0 font-medium">
+      <footer className="relative z-20 w-full px-4 py-2.5 md:px-12 border-t border-white/20 bg-slate-950/20 backdrop-blur-sm flex flex-wrap items-center justify-between gap-2 text-[11px] text-white/80 shrink-0 font-medium">
         <div className="flex items-center gap-3">
           <span>© 2026 Upcheck Technologies Private Limited</span>
           <span className="hidden sm:inline text-white/30">•</span>
           <span className="hidden sm:inline">Aquaculture IoT & Farm Intelligence</span>
         </div>
         
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5" aria-label="Follow Upcheck">
+            <span className="hidden sm:inline">Follow Us</span>
+            <a
+              href={SOCIAL_LINKS.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow Upcheck on LinkedIn"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 text-white/90 hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <Linkedin className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href={SOCIAL_LINKS.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow Upcheck on Instagram"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 text-white/90 hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <Instagram className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href={SOCIAL_LINKS.x}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow Upcheck on X"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 text-white/90 hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <span className="text-xs font-bold" aria-hidden="true">X</span>
+            </a>
+            <a
+              href={SOCIAL_LINKS.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow Upcheck on YouTube"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 text-white/90 hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <Youtube className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
           <Link href="/products" className="hover:text-white transition-colors">
             Products
           </Link>

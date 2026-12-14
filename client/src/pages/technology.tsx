@@ -350,7 +350,7 @@ const journey: {
     facts: [
       ["Status", "public release on Google Play"],
       ["Alerts", "on the home screen"],
-      ["Languages", "seven app languages"],
+      ["Languages", "six app languages"],
     ],
   },
 ];
@@ -1031,7 +1031,7 @@ const ledger: { state: State; items: string[] }[] = [
     items: [
       "Neerani app publicly available on Google Play",
       "Daily pond logging that works offline and syncs later",
-      "Seven app languages, and owner, manager, worker and viewer roles",
+      "Six app languages, and owner, manager, worker and viewer roles",
       "Feed and aeration advice from documented rules, labelled as such in the app",
     ],
   },

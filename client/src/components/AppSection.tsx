@@ -53,21 +53,22 @@ export default function AppSection() {
               <li>Water, feed and mortality logs</li>
               <li>Tasks, inventory and finance</li>
               <li>Offline logging and later sync</li>
-              <li>Exports and role-based access</li>
+              <li>Health, exports and role-based access</li>
             </ul>
 
             {/* Action Buttons Row */}
             <div className="pt-2 flex flex-wrap items-center gap-3.5">
               {/* Google Play download */}
-              <a
-                href={APP_CONFIG.playStoreUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-testid="btn-get-neerani-google-play"
-              >
-                <Button 
+                <Button
+                  asChild
                   size="lg" 
                   className="h-12 px-6 rounded-2xl bg-white hover:bg-slate-100 text-slate-950 font-bold text-xs sm:text-sm gap-3 shadow-xl shadow-black/20 hover:scale-105 active:scale-95 transition-all border-none"
+                  data-testid="btn-get-neerani-google-play"
+                >
+                <a
+                  href={APP_CONFIG.playStoreUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   <FaGooglePlay className="w-5 h-5 text-[#0067B1]" />
                   <div className="text-left">
@@ -78,20 +79,21 @@ export default function AppSection() {
                       Google Play
                     </div>
                   </div>
+                </a>
                 </Button>
-              </a>
 
-              <Link href="/products">
                 <Button
+                  asChild
                   size="lg"
                   variant="outline"
                   className="h-12 px-6 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-xs sm:text-sm gap-2 backdrop-blur-md shadow-lg hover:scale-105 active:scale-95 transition-all"
                   data-testid="btn-view-neerani-product"
                 >
+                <Link href="/products">
                   <span>Explore Neerani</span>
                   <ArrowRight className="w-4 h-4" />
+                </Link>
                 </Button>
-              </Link>
             </div>
           </motion.div>
 

@@ -390,17 +390,18 @@ export default function Resources() {
                       </CardContent>
                     </div>
                     <CardFooter className="pt-2 border-t border-border/20">
-                      <a href={`/resources/${article.id}`} className="w-full">
                         <Button
+                          asChild
                           variant="ghost"
                           className="w-full text-primary hover:text-primary font-semibold"
                           style={{
                             color: "#00C9E4",
                           }}
                         >
+                        <a href={`/resources/${article.id}`} className="w-full">
                           {t("common.readMore", "Read More →")}
+                        </a>
                         </Button>
-                      </a>
                     </CardFooter>
                   </Card>
                 </motion.div>

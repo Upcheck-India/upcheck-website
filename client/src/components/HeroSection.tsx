@@ -130,8 +130,8 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.0, duration: 0.5 }}
           >
-            <a href="/download">
-              <Button 
+            <Button
+              asChild
                 size="lg" 
                 className="gap-2 relative overflow-hidden shadow-lg shadow-cyan-500/20 hover:scale-105 active:scale-95 transition-all duration-300"
                 data-testid="button-download-app"
@@ -140,10 +140,11 @@ export default function HeroSection() {
                   border: "none"
                 }}
               >
+              <a href="/download">
                 <IconDownload className="w-5 h-5" />
                 Download App
-              </Button>
-            </a>
+              </a>
+            </Button>
           </motion.div>
           
           <motion.div
@@ -151,17 +152,18 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.2, duration: 0.5 }}
           >
-            <a href="/contact?subject=demo">
-              <Button
+            <Button
+              asChild
                 size="lg"
                 variant="outline"
                 className="gap-2 backdrop-blur-sm"
                 data-testid="button-request-demo"
               >
+              <a href="/contact?subject=demo">
                 <PlayCircle className="w-5 h-5" />
                 Request a Demo
-              </Button>
-            </a>
+              </a>
+            </Button>
           </motion.div>
         </motion.div>
       </div>

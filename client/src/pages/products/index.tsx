@@ -10,6 +10,7 @@ import {
   detailedSections,
   alsoInNeerani,
   reasons,
+  neeraniReviewFeatures,
   flowNodes,
   bubbleConfigs,
   yellowDeviceImg,
@@ -187,14 +188,14 @@ export default function Products() {
                     Upcheck Mobile Application
                   </h3>
                   <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-medium">
-                    Neerani is where the whole farm is recorded: water readings, feed by meal, tray leftovers, deaths, treatments, stock and money. It works without signal at the pond bank, with support for seven app languages, and turns the record into feeding guidance and disease-risk checks that show what they were worked out from. Once Neero ships, its readings will flow into the same app.
+                    Neerani is where the whole farm is recorded: water readings, feed by meal, tray leftovers, deaths, treatments, stock and money. It works without signal at the pond bank, with support for six app languages, and turns the record into feeding guidance and health-risk checks based on the information available. Once Neero ships, its readings will flow into the same app.
                   </p>
 
                   <div className="space-y-3 pt-2">
                     {[
-                      "Instant alerts for critical pH & Dissolved Oxygen thresholds",
-                      "Automated molting window predictions & feeding guidance",
-                      "Multi-farm & multi-pond synchronized management in real time",
+                      "Alerts for abnormal water readings and pond health risks",
+                      "Sampling, tray-residue and water-condition feed guidance",
+                      "Multi-farm and multi-pond management",
                     ].map((feature, i) => (
                       <div key={i} className="flex items-start gap-3 text-slate-700 text-sm md:text-base font-medium">
                         <div className="w-5 h-5 rounded-full bg-cyan-50 border border-cyan-200 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -206,15 +207,16 @@ export default function Products() {
                   </div>
 
                   <div className="pt-3 flex flex-wrap items-center gap-4">
-                    <a href="/download">
                       <Button
+                        asChild
                         className="gap-2 shadow-md hover:scale-105 active:scale-95 transition-all duration-300 text-white font-bold h-11 px-6 rounded-2xl"
                         style={{ background: "linear-gradient(90deg, #00C9E4 0%, #0067B1 100%)", border: "none" }}
                       >
+                        <a href="/download">
                         <span>Get the App</span>
                         <ArrowRight className="w-4 h-4" />
+                        </a>
                       </Button>
-                    </a>
                   </div>
                 </div>
 
@@ -288,6 +290,23 @@ export default function Products() {
                   <div key={item.title} className="js-also-item border-t border-white/15 pt-4">
                     <dt className="font-semibold text-white">{item.title}</dt>
                     <dd className="mt-1.5 text-sm text-white/65 leading-relaxed">{item.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div className="js-reveal rounded-3xl border border-amber-300/70 bg-amber-50 p-7 md:p-8">
+              <div className="max-w-3xl">
+                <h3 className="text-xl font-bold text-amber-950">Release review required</h3>
+                <p className="mt-2 text-sm leading-relaxed text-amber-900">
+                  These capabilities are in development or backend branches. They are not listed as public Android features until the corresponding store or OTA release is confirmed.
+                </p>
+              </div>
+              <dl className="mt-6 grid md:grid-cols-2 gap-4">
+                {neeraniReviewFeatures.map((item) => (
+                  <div key={item.title} className="rounded-2xl border border-amber-200 bg-white/80 p-5">
+                    <dt className="font-bold text-slate-900">{item.title}</dt>
+                    <dd className="mt-2 text-sm leading-relaxed text-slate-600">{item.text}</dd>
                   </div>
                 ))}
               </dl>
@@ -545,28 +564,30 @@ export default function Products() {
 
                   <div className="flex flex-wrap justify-center items-center gap-6">
                     <Magnetic>
-                      <a href="/contact?subject=demo">
                         <Button
+                          asChild
                           size="lg"
                           className="relative gap-2 font-semibold shadow-lg bg-white text-[#0067B1] hover:bg-slate-50 hover:text-[#005a9c] hover:scale-105 active:scale-95 group overflow-hidden border-none"
                         >
+                        <a href="/contact?subject=demo">
                           <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-cyan-500/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out pointer-events-none" />
                           Request a Demo
                           <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
+                        </a>
                         </Button>
-                      </a>
                     </Magnetic>
 
                     <Magnetic>
-                      <a href="/contact">
                         <Button
+                          asChild
                           size="lg"
                           variant="outline"
                           className="border-white/30 text-white bg-transparent hover:bg-white/10 hover:border-white/50 hover:scale-105 active:scale-95 hover:shadow-lg transition-all duration-300"
                         >
+                        <a href="/contact">
                           View Contact Options
+                        </a>
                         </Button>
-                      </a>
                     </Magnetic>
                   </div>
                 </div>
