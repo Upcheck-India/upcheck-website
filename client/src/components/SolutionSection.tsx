@@ -206,7 +206,7 @@ export default function SolutionSection() {
                 </p>
 
                 <p>
-                  <span className="text-white font-semibold">Neerani</span>, the farm-management app, is free to download on Google Play. It holds every pond&rsquo;s water, feed, growth, health and money records — offline at the pond bank, with support for six app languages — and turns those records into feeding guidance, health-risk checks and farm economics.
+                  <span className="text-white font-semibold">Neerani</span>, the farm-management app, is free to download on Google Play. It holds every pond&rsquo;s water, feed, growth, health and money records — offline at the pond bank, in seven languages, including Arabic — and turns those records into feeding guidance, health-risk checks and farm economics.
                 </p>
 
                 <p>

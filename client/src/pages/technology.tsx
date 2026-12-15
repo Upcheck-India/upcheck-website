@@ -187,8 +187,10 @@ function OxygenCurve() {
             stroke={C.cyan}
             strokeWidth="3"
             strokeLinecap="round"
-            initial={reduce ? false : { pathLength: 0 }}
-            animate={{ pathLength: 1 }}
+            pathLength={1}
+            strokeDasharray="1"
+            initial={reduce ? false : { strokeDashoffset: 1 }}
+            animate={{ strokeDashoffset: 0 }}
             transition={{ duration: 2.2, ease: [0.4, 0, 0.2, 1] }}
           />
 
@@ -350,7 +352,7 @@ const journey: {
     facts: [
       ["Status", "public release on Google Play"],
       ["Alerts", "on the home screen"],
-      ["Languages", "six app languages"],
+      ["Languages", "seven languages, including Arabic"],
     ],
   },
 ];
@@ -1031,7 +1033,7 @@ const ledger: { state: State; items: string[] }[] = [
     items: [
       "Neerani app publicly available on Google Play",
       "Daily pond logging that works offline and syncs later",
-      "Six app languages, and owner, manager, worker and viewer roles",
+      "Seven languages including Arabic, with separate roles for owners, managers, workers and viewers",
       "Feed and aeration advice from documented rules, labelled as such in the app",
     ],
   },

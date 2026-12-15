@@ -1,4 +1,4 @@
-﻿import {
+import {
   IconPond,
   IconFeedTray,
   IconRupee,
@@ -29,94 +29,70 @@ export const traceabilityPlaceholderImg = "/attached_assets/traceability-placeho
 
 export const detailedSections = [
   {
-    name: "Pond, Crop & Daily Records",
+    name: "Log a morning round",
     icon: IconPond,
     description:
-      "Keep every pond and crop cycle in one place: water quality, feed, mortality and treatments. Log several ponds in one pass during the morning round.",
+      "Select a pond and crop cycle, then work through several ponds in one pass, even without a signal.",
     points: [
-      "Water quality, feed meals and mortality",
-      "Morning rounds across several ponds",
-      "Works offline at the pond bank and syncs when signal returns",
-      "Cycle, pond and treatment records kept together",
+      "Record dissolved oxygen, pH, temperature and salinity",
+      "Log plankton counts, including green algae, for each pond",
+      "Log each feed meal, tray leftovers and mortality",
+      "Sync your entries when the connection returns",
     ],
   },
   {
-    name: "Growth & Feed Guidance",
+    name: "Track growth and adjust feed",
     icon: IconFeedTray,
     description:
-      "Record growth and feeding, then use the current pond conditions and tray residue to make day-to-day feed decisions.",
+      "Compare sample weights over time and check the feeding trays before you plan the next meal.",
     points: [
-      "Sample body weight and growth",
-      "Tray-residue and water-condition guidance",
-      "Where information is thin, the app asks for another measurement",
+      "Track average body weight and growth rate",
+      "Review feed guidance based on tray residue, water conditions and moulting",
+      "See which readings to take when the app needs more information",
     ],
   },
   {
-    name: "Health & Harvest Decisions",
-    icon: IconRupee,
-    description:
-      "Bring health observations and risk signals into practical decisions for treatments, aeration and harvest timing.",
-    points: [
-      "Disease encyclopedia and symptom-based checks",
-      "Water, health and mortality risk alerts",
-      "Aeration and harvest timing guidance",
-      "Recommendations are not a substitute for expert advice",
-    ],
-  },
-  {
-    name: "Money & Farm Operations",
+    name: "Follow up on health concerns",
     icon: IconShrimp,
     description:
-      "Manage farm costs and income, keep track of stock, and coordinate work between owners, managers and workers.",
+      "Review unusual water readings and mortality alerts alongside the pond’s health history.",
     points: [
-      "Expenses, income, dealer credit and cycle profitability",
-      "Inventory and low-stock alerts",
-      "Tasks, attendance and role-based access",
-      "Reports and records can be exported",
+      "Check symptoms against the disease guide",
+      "Record microbiology test results and review past Vibrio counts",
+      "Record disease observations, chemical use and treatments",
+      "Review warnings about banned substances before treatment",
+      "Consult a veterinary professional for diagnosis and treatment",
+    ],
+  },
+  {
+    name: "Plan harvest and check returns",
+    icon: IconRupee,
+    description:
+      "Compare the value of another week of growth with the extra feed cost and risk of keeping the crop in the pond.",
+    points: [
+      "Track income and expenses by pond and crop cycle",
+      "Record partial and final harvests",
+      "Review cost per kilo, break-even count and profit margin",
     ],
   },
 ];
 
-// Everything else in the app, beyond the four headline workflows above.
 export const alsoInNeerani = [
-  { title: "Daily logging", text: "Water, feed meals, mortality and treatments stay attached to the right pond and crop cycle." },
-  { title: "Abnormal-reading alerts", text: "Important water and health changes are surfaced for follow-up rather than buried in charts." },
-  { title: "Workforce and tasks", text: "Assign work, verify completion and keep attendance and leave records." },
-  { title: "Inventory", text: "Track feed, chemicals and probiotics and receive low-stock warnings." },
-  { title: "Money and dealer credit", text: "Record income and expenses and track dealer credit, due dates and repayments." },
-  { title: "Harvest planning", text: "Compare whether holding a crop longer is worth the remaining feed and risk." },
-  { title: "What-if calculators", text: "Model changes to feed, stocking or price before committing." },
-  { title: "Exports", text: "Share selected farm, pond, money, team and cycle records in useful file formats." },
-];
-
-export const neeraniReviewFeatures = [
-  {
-    title: "News and market information",
-    text: "Searchable news, regional shrimp price information and offline bookmarks have been developed, but the Android release must be confirmed before they are presented as available.",
-  },
-  {
-    title: "Photo gallery",
-    text: "Role-scoped photo browsing, sorting and downloads are merged development work. Device and release checks are still required.",
-  },
-  {
-    title: "Advanced inventory views",
-    text: "Individual and combined farm inventory views and restocking improvements need release verification.",
-  },
-  {
-    title: "Arabic",
-    text: "Arabic is selectable in development, but the current public app listing advertises six languages. Do not publish Arabic as available until the store build confirms it.",
-  },
-  {
-    title: "Announcements and farm sections",
-    text: "Targeted announcements and farm-section permissions have backend or branch-level work. They are not confirmed public Android features.",
-  },
+  { title: "Aeration", text: "Check overnight oxygen needs, aeration capacity and running costs." },
+  { title: "Calculators", text: "Estimate daily feed and compare growth and harvest scenarios." },
+  { title: "Inventory", text: "Track feed, chemicals and probiotics and see when stock runs low." },
+  { title: "Dealer credit", text: "Track credit balances, interest and repayments." },
+  { title: "Tasks", text: "Assign work to team members and verify completed tasks." },
+  { title: "Attendance", text: "Record who worked each day and track leave." },
+  { title: "Team access", text: "Set who can log rounds, view financial records or read reports." },
+  { title: "Reports", text: "Export selected pond, crop and financial records to share with your team." },
 ];
 
 export const reasons = [
   {
     title: "It speaks the shrimp belt's languages",
     description:
-      "The public Neerani app supports six languages: English, Hindi, Bengali, Tamil, Telugu and Odia. The person who walks the pond bank at dawn does not need to rely on English.",
+      "Choose from seven languages including Arabic, Bengali, English, Hindi, Odia, Tamil and Telugu.",
     icon: IconLanguages,
   },
   {
@@ -157,7 +133,7 @@ export const flowNodes = [
     step: "04",
     icon: IconPhoneApp,
     title: "In your hand",
-    text: "Neerani turns the record into alerts and guidance — offline at the pond bank, with support for six app languages.",
+    text: "Neerani turns the record into alerts and guidance — offline at the pond bank, in seven languages, including Arabic.",
   },
 ];
 

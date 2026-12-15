@@ -10,7 +10,6 @@ import {
   detailedSections,
   alsoInNeerani,
   reasons,
-  neeraniReviewFeatures,
   flowNodes,
   bubbleConfigs,
   yellowDeviceImg,
@@ -188,7 +187,7 @@ export default function Products() {
                     Upcheck Mobile Application
                   </h3>
                   <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-medium">
-                    Neerani is where the whole farm is recorded: water readings, feed by meal, tray leftovers, deaths, treatments, stock and money. It works without signal at the pond bank, with support for six app languages, and turns the record into feeding guidance and health-risk checks based on the information available. Once Neero ships, its readings will flow into the same app.
+                    Record each pond’s water quality, feed, growth and costs in Neerani. Log your rounds offline in seven languages, including Arabic. Your records sync when you reconnect.
                   </p>
 
                   <div className="space-y-3 pt-2">
@@ -253,8 +252,7 @@ export default function Products() {
                 What Neerani does on a working farm
               </h2>
               <p className="mt-3 text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-                Neerani is a shrimp farm manager: the daily record of every pond, and the tools for running the farm
-                as a business around it.
+                Follow a crop from stocking to harvest and use each round’s readings to plan the next one.
               </p>
             </div>
 
@@ -284,29 +282,12 @@ export default function Products() {
             </div>
 
             <div className="js-reveal rounded-3xl bg-slate-900 dark:bg-slate-950 p-7 md:p-10">
-              <h3 className="text-2xl font-bold text-white">And the rest of running the farm</h3>
+              <h3 className="text-2xl font-bold text-white">Planning, teamwork and reports</h3>
               <dl className="js-also-grid mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-7">
                 {alsoInNeerani.map((item) => (
                   <div key={item.title} className="js-also-item border-t border-white/15 pt-4">
                     <dt className="font-semibold text-white">{item.title}</dt>
                     <dd className="mt-1.5 text-sm text-white/65 leading-relaxed">{item.text}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-
-            <div className="js-reveal rounded-3xl border border-amber-300/70 bg-amber-50 p-7 md:p-8">
-              <div className="max-w-3xl">
-                <h3 className="text-xl font-bold text-amber-950">Release review required</h3>
-                <p className="mt-2 text-sm leading-relaxed text-amber-900">
-                  These capabilities are in development or backend branches. They are not listed as public Android features until the corresponding store or OTA release is confirmed.
-                </p>
-              </div>
-              <dl className="mt-6 grid md:grid-cols-2 gap-4">
-                {neeraniReviewFeatures.map((item) => (
-                  <div key={item.title} className="rounded-2xl border border-amber-200 bg-white/80 p-5">
-                    <dt className="font-bold text-slate-900">{item.title}</dt>
-                    <dd className="mt-2 text-sm leading-relaxed text-slate-600">{item.text}</dd>
                   </div>
                 ))}
               </dl>

@@ -1,6 +1,5 @@
 import { Switch, Route } from "wouter";
-import { useEffect, useRef } from "react";
-import { useLocation } from "wouter";
+import { useEffect } from "react";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -57,176 +56,53 @@ function Router() {
 }
 
 function ScrollManager() {
-  const [location] = useLocation();
-  const isPopNavigation = useRef(false);
-  const routePositions = useRef(new Map<string, number>());
-
   useEffect(() => {
-    const handlePopState = () => {
-      isPopNavigation.current = true;
-      const key = `${window.location.pathname}${window.location.search}`;
-      const savedValue = window.sessionStorage.getItem(`scroll:${key}`);
-      if (savedValue !== null) {
-        const savedPosition = Number(savedValue);
-        window.requestAnimationFrame(() => {
-          window.requestAnimationFrame(() => {
-            window.scrollTo({ top: savedPosition, left: 0, behavior: "auto" });
-          });
-          window.setTimeout(() => {
-            window.scrollTo({ top: savedPosition, left: 0, behavior: "auto" });
-          }, 100);
-        });
-      }
-    };
+    let frame = 0;
 
-    window.addEventListener("popstate", handlePopState);
-    return () => window.removeEventListener("popstate", handlePopState);
-  }, []);
+    // Wouter emits pushState and replaceState for in-app links. Leave plain
+    // Back/Forward entries to the browser's per-entry scroll restoration.
+    const navigate = (event?: Event) => {
+      cancelAnimationFrame(frame);
+      const { hash } = window.location;
+      if (!hash && (event?.type === "popstate" || event?.type === "hashchange")) return;
 
-  useEffect(() => {
-    const rememberPosition = () => {
-      if (window.location.hash) return;
-      const key = `${window.location.pathname}${window.location.search}`;
-      routePositions.current.set(key, window.scrollY);
-      window.sessionStorage.setItem(`scroll:${key}`, String(window.scrollY));
-    };
-
-    const rememberBeforeLinkNavigation = (event: MouseEvent) => {
-      if (!(event.target instanceof Element)) return;
-      const link = event.target.closest<HTMLAnchorElement>('a[href^="/"]');
-      if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if (window.location.hash) return;
-      const key = `${window.location.pathname}${window.location.search}`;
-      routePositions.current.set(key, window.scrollY);
-      window.sessionStorage.setItem(`scroll:${key}`, String(window.scrollY));
-    };
-
-    window.addEventListener("scroll", rememberPosition, { passive: true });
-    document.addEventListener("click", rememberBeforeLinkNavigation, true);
-    return () => {
-      window.removeEventListener("scroll", rememberPosition);
-      document.removeEventListener("click", rememberBeforeLinkNavigation, true);
-    };
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      const [routePath] = location.split(/[?#]/);
-      if (routePath && !window.location.hash) {
-        routePositions.current.set(routePath, window.scrollY);
-        window.sessionStorage.setItem(`scroll:${routePath}`, String(window.scrollY));
-      }
-    };
-  }, [location]);
-
-  useEffect(() => {
-    const hash = window.location.hash;
-    const routeKey = `${window.location.pathname}${window.location.search}`;
-
-    if (hash) {
-      const frames: number[] = [];
-      const scrollToHash = (attempt = 0) => {
-        let id: string;
-        try {
-          id = decodeURIComponent(hash.slice(1));
-        } catch {
-          window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-          isPopNavigation.current = false;
-          return;
-        }
-
-        if (!id) {
-          window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-          isPopNavigation.current = false;
-          return;
-        }
-
-        const element = document.getElementById(id);
-        if (element) {
-          const header = document.querySelector<HTMLElement>("[data-testid='header-navigation']");
-          const headerOffset = header?.getBoundingClientRect().height ?? 0;
-          const top = Math.max(0, element.getBoundingClientRect().top + window.scrollY - headerOffset - 16);
-          window.scrollTo({ top, left: 0, behavior: "auto" });
-        } else if (attempt < 4) {
-          frames.push(window.requestAnimationFrame(() => scrollToHash(attempt + 1)));
-        } else {
-          window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-        }
-        isPopNavigation.current = false;
-      };
-
-      frames.push(window.requestAnimationFrame(() => scrollToHash()));
-      frames.push(window.requestAnimationFrame(() => window.requestAnimationFrame(() => scrollToHash())));
-      return () => frames.forEach((frame) => window.cancelAnimationFrame(frame));
-    }
-
-    if (isPopNavigation.current) {
-      const savedValue = routePositions.current.get(routeKey)
-        ?? window.sessionStorage.getItem(`scroll:${routeKey}`);
-      const savedPosition = savedValue !== undefined && savedValue !== null
-        ? Number(savedValue)
-        : undefined;
-      isPopNavigation.current = false;
-      if (savedPosition !== undefined) {
-        const frame = window.requestAnimationFrame(() => {
-          window.requestAnimationFrame(() => {
-            window.scrollTo({ top: savedPosition, left: 0, behavior: "auto" });
-          });
-          window.setTimeout(() => {
-            window.scrollTo({ top: savedPosition, left: 0, behavior: "auto" });
-          }, 50);
-        });
-        return () => window.cancelAnimationFrame(frame);
-      }
-      return;
-    }
-
-    const frame = window.requestAnimationFrame(() => {
-      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-    });
-    return () => window.cancelAnimationFrame(frame);
-  }, [location]);
-
-  useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash;
-      if (!hash) {
-        if (!isPopNavigation.current) {
-          window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-        }
-        return;
-      }
-
-      let id: string;
+      let id = "";
       try {
         id = decodeURIComponent(hash.slice(1));
       } catch {
-        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-        return;
+        // Malformed fragments use the same top-of-page fallback as missing IDs.
       }
-      if (!id) return;
 
-      const scrollToHash = (attempt = 0) => {
-        const element = document.getElementById(id);
-        if (element) {
-          const header = document.querySelector<HTMLElement>("[data-testid='header-navigation']");
-          const headerOffset = header?.getBoundingClientRect().height ?? 0;
-          const top = Math.max(0, element.getBoundingClientRect().top + window.scrollY - headerOffset - 16);
-          window.scrollTo({ top, left: 0, behavior: "auto" });
-        } else if (attempt < 4) {
-          window.requestAnimationFrame(() => scrollToHash(attempt + 1));
+      const position = (attempt = 0) => {
+        const target = id ? document.getElementById(id) : null;
+        if (id && !target && attempt < 4) {
+          frame = requestAnimationFrame(() => position(attempt + 1));
+          return;
         }
+
+        let top = 0;
+        if (target) {
+          const header = document.querySelector("[data-testid='header-navigation']");
+          const offset = (header?.getBoundingClientRect().height ?? 0) + 16;
+          // Measure layout without the temporary transforms used by section reveals.
+          for (let node: Element | null = target; node instanceof HTMLElement; node = node.offsetParent) {
+            top += node.offsetTop;
+          }
+          top = Math.max(0, top - offset);
+        }
+        window.scrollTo({ top, left: 0, behavior: "instant" });
       };
 
-      window.requestAnimationFrame(() => scrollToHash());
+      frame = requestAnimationFrame(() => position());
     };
 
-    window.addEventListener("hashchange", handleHashChange);
-    if (window.location.hash) {
-      handleHashChange();
-    }
-
-    return () => window.removeEventListener("hashchange", handleHashChange);
+    const events = ["pushState", "replaceState", "popstate", "hashchange"];
+    events.forEach((type) => window.addEventListener(type, navigate));
+    if (window.location.hash) navigate();
+    return () => {
+      cancelAnimationFrame(frame);
+      events.forEach((type) => window.removeEventListener(type, navigate));
+    };
   }, []);
 
   return null;
