@@ -2,8 +2,9 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
-import { Check } from "lucide-react";
+import { Check, Instagram, Linkedin, Youtube } from "lucide-react";
 import { Link } from "wouter";
+import { SOCIAL_LINKS } from "@/config/social-links";
 
 const logoUrl = "/attached_assets/upcheck-logo.png";
 
@@ -54,6 +55,59 @@ export default function Footer() {
             <p className="text-muted-foreground mb-6 max-w-md" data-testid="text-footer-desc">
               Upcheck builds Neerani, the farm-management app for shrimp and fish producers, and Neero, the solar-powered pond sensor now in development.
             </p>
+            <div className="mt-2">
+              <h4 className="text-sm font-semibold mb-3" data-testid="text-footer-follow">Follow Us</h4>
+              <div className="flex items-center gap-3">
+                <a
+                  href={SOCIAL_LINKS.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow Upcheck on LinkedIn"
+                  title="LinkedIn"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  data-testid="link-social-linkedin"
+                >
+                  <Linkedin className="h-5 w-5" aria-hidden="true" />
+                  <span className="sr-only">LinkedIn</span>
+                </a>
+                <a
+                  href={SOCIAL_LINKS.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow Upcheck on Instagram"
+                  title="Instagram"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  data-testid="link-social-instagram"
+                >
+                  <Instagram className="h-5 w-5" aria-hidden="true" />
+                  <span className="sr-only">Instagram</span>
+                </a>
+                <a
+                  href={SOCIAL_LINKS.x}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow Upcheck on X"
+                  title="X"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  data-testid="link-social-x"
+                >
+                  <span className="text-[15px] font-bold leading-none" aria-hidden="true">X</span>
+                  <span className="sr-only">X</span>
+                </a>
+                <a
+                  href={SOCIAL_LINKS.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow Upcheck on YouTube"
+                  title="YouTube"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  data-testid="link-social-youtube"
+                >
+                  <Youtube className="h-5 w-5" aria-hidden="true" />
+                  <span className="sr-only">YouTube</span>
+                </a>
+              </div>
+            </div>
           </div>
 
           <div>

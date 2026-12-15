@@ -56,17 +56,18 @@ export default function CTASection() {
               </a>
 
               {/* Demo button */}
-              <a href="/contact?subject=demo">
                 <Button
+                  asChild
                   size="lg"
                   variant="outline"
                   className="h-14 px-6 gap-2 rounded-xl transition-all duration-300 hover:scale-[1.03] border-white/40 hover:border-white text-white bg-transparent hover:bg-white/10"
                   data-testid="button-cta-demo"
                 >
+                <a href="/contact?subject=demo">
                   Request a Demo
                   <ArrowRight className="w-5 h-5" />
+                </a>
                 </Button>
-              </a>
             </div>
           </motion.div>
 

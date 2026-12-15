@@ -1,4 +1,5 @@
 import { Switch, Route } from "wouter";
+import { useEffect } from "react";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -54,6 +55,59 @@ function Router() {
   );
 }
 
+function ScrollManager() {
+  useEffect(() => {
+    let frame = 0;
+
+    // Wouter emits pushState and replaceState for in-app links. Leave plain
+    // Back/Forward entries to the browser's per-entry scroll restoration.
+    const navigate = (event?: Event) => {
+      cancelAnimationFrame(frame);
+      const { hash } = window.location;
+      if (!hash && (event?.type === "popstate" || event?.type === "hashchange")) return;
+
+      let id = "";
+      try {
+        id = decodeURIComponent(hash.slice(1));
+      } catch {
+        // Malformed fragments use the same top-of-page fallback as missing IDs.
+      }
+
+      const position = (attempt = 0) => {
+        const target = id ? document.getElementById(id) : null;
+        if (id && !target && attempt < 4) {
+          frame = requestAnimationFrame(() => position(attempt + 1));
+          return;
+        }
+
+        let top = 0;
+        if (target) {
+          const header = document.querySelector("[data-testid='header-navigation']");
+          const offset = (header?.getBoundingClientRect().height ?? 0) + 16;
+          // Measure layout without the temporary transforms used by section reveals.
+          for (let node: Element | null = target; node instanceof HTMLElement; node = node.offsetParent) {
+            top += node.offsetTop;
+          }
+          top = Math.max(0, top - offset);
+        }
+        window.scrollTo({ top, left: 0, behavior: "instant" });
+      };
+
+      frame = requestAnimationFrame(() => position());
+    };
+
+    const events = ["pushState", "replaceState", "popstate", "hashchange"];
+    events.forEach((type) => window.addEventListener(type, navigate));
+    if (window.location.hash) navigate();
+    return () => {
+      cancelAnimationFrame(frame);
+      events.forEach((type) => window.removeEventListener(type, navigate));
+    };
+  }, []);
+
+  return null;
+}
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
@@ -61,6 +115,7 @@ function App() {
         <LanguageProvider>
           <TooltipProvider>
             <RouteMeta />
+            <ScrollManager />
             <Analytics />
             <Toaster />
             <Router />

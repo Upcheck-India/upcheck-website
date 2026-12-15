@@ -1,4 +1,4 @@
-import { motion, useInView } from "framer-motion";
+﻿import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 const farmImage = "/attached_assets/shrimpfarm.webp";
 
@@ -25,7 +25,7 @@ export default function AboutSection() {
               }}
               data-testid="text-about-title"
             >
-              About UpCheck
+              About Upcheck
             </motion.h1>
 
             <h3
@@ -42,7 +42,7 @@ export default function AboutSection() {
             </h3>
             
             <p className="text-muted-foreground leading-relaxed" data-testid="text-mission-desc">
-              UpCheck is dedicated to transforming shrimp farming through innovative solutions that empower farmers. 
+              Upcheck is dedicated to transforming shrimp farming through innovative solutions that empower farmers. 
               We enable sustainable aquaculture, higher yields, and reduced environmental impact by providing real-time data, 
               optimized farming practices, and market connectivity. Our mission is to revolutionize shrimp farming by fostering 
               smarter practices, improving pond conditions, and supporting farmers in building a sustainable and prosperous 

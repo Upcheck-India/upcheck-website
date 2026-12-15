@@ -1,4 +1,4 @@
-import { motion, useInView } from "framer-motion";
+﻿import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 
 export default function OurStory() {
@@ -63,7 +63,7 @@ export default function OurStory() {
               </p>
               
               <p data-testid="text-story-para-3">
-                That's how UpCheck was born. We started with one clear goal: to help shrimp farmers like him take 
+                That's how Upcheck was born. We started with one clear goal: to help shrimp farmers like him take 
                 control of their ponds and their future. From that one conversation, we've come a long way. But our 
                 purpose remains the same: to bring hope, support, and change to the hardworking farmers who are the 
                 backbone of aquaculture.

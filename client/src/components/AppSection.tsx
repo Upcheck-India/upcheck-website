@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Smartphone, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { FaAndroid, FaGooglePlay } from "react-icons/fa";
+import { APP_CONFIG } from "@/config/app-status";
 
 const appScreenImg = "/attached_assets/upcheck-farm-app.jpg";
 
@@ -32,59 +33,67 @@ export default function AppSection() {
           >
             {/* Story Eyebrow Badge */}
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="text-xs sm:text-sm font-semibold text-cyan-100 italic">
-                "But Neero doesn't work alone."
-              </span>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 border border-white/30 text-white text-[10px] font-extrabold tracking-wider uppercase backdrop-blur-md shadow-xs">
                 <FaAndroid className="w-3.5 h-3.5 text-[#3DDC84]" />
-                <span>AN APP AT YOUR HANDS</span>
+                <span>NEERANI APP</span>
               </div>
             </div>
 
             {/* Headline */}
             <div className="space-y-3">
               <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-black tracking-tight leading-[1.15] text-white drop-shadow-sm">
-                Your pond. Your data. <br />
-                Your decisions—all in one place.
+                Neerani — Your farm, in one place.
               </h2>
               <p className="text-sm sm:text-base text-white/90 leading-relaxed font-medium max-w-xl">
-                Monitor water parameters, manage feeding schedules, predict pond health, and configure critical alerts. Get our Android application to streamline your aquaculture workflows.
+                Manage pond records, feeding, crop health, farm operations and decisions from your phone. Neerani keeps the daily farm record together and works offline at the pond bank.
               </p>
             </div>
 
+            <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-white/95 font-medium">
+              <li>Water, feed and mortality logs</li>
+              <li>Tasks, inventory and finance</li>
+              <li>Offline logging and later sync</li>
+              <li>Health, exports and role-based access</li>
+            </ul>
+
             {/* Action Buttons Row */}
             <div className="pt-2 flex flex-wrap items-center gap-3.5">
-              {/* Android Download Button */}
-              <Link href="/download">
-                <Button 
+              {/* Google Play download */}
+                <Button
+                  asChild
                   size="lg" 
                   className="h-12 px-6 rounded-2xl bg-white hover:bg-slate-100 text-slate-950 font-bold text-xs sm:text-sm gap-3 shadow-xl shadow-black/20 hover:scale-105 active:scale-95 transition-all border-none"
-                  data-testid="btn-get-android-app"
+                  data-testid="btn-get-neerani-google-play"
                 >
-                  <FaAndroid className="w-5 h-5 text-[#3DDC84]" />
+                <a
+                  href={APP_CONFIG.playStoreUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FaGooglePlay className="w-5 h-5 text-[#0067B1]" />
                   <div className="text-left">
                     <div className="text-[9px] uppercase tracking-wider text-slate-500 font-semibold leading-none">
-                      GET IT FOR
+                      GET IT ON
                     </div>
                     <div className="text-xs sm:text-sm font-bold text-slate-950 leading-tight">
-                      Android Device
+                      Google Play
                     </div>
                   </div>
+                </a>
                 </Button>
-              </Link>
 
-              {/* Request a Demo Button */}
-              <Link href="/contact?subject=demo">
                 <Button
+                  asChild
                   size="lg"
                   variant="outline"
                   className="h-12 px-6 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-xs sm:text-sm gap-2 backdrop-blur-md shadow-lg hover:scale-105 active:scale-95 transition-all"
-                  data-testid="btn-request-demo"
+                  data-testid="btn-view-neerani-product"
                 >
-                  <span>Request a Demo</span>
+                <Link href="/products">
+                  <span>Explore Neerani</span>
                   <ArrowRight className="w-4 h-4" />
+                </Link>
                 </Button>
-              </Link>
             </div>
           </motion.div>
 
@@ -119,7 +128,7 @@ export default function AppSection() {
               <div className="relative w-full h-full rounded-[32px] overflow-hidden bg-white shadow-inner flex flex-col">
                 <img
                   src={appScreenImg}
-                  alt="Upcheck Mobile App Dashboard"
+                  alt="Neerani app dashboard showing demo aquaculture data"
                   width={484}
                   height={1024}
                   loading="lazy"

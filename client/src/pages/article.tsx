@@ -218,12 +218,12 @@ export default function Article() {
           <p className="text-muted-foreground max-w-md">
             The requested resource could not be found or may have been moved.
           </p>
-          <a href="/resources">
-            <Button variant="outline" className="gap-2 mt-2">
+            <Button asChild variant="outline" className="gap-2 mt-2">
+            <a href="/resources">
               <ArrowLeft className="w-4 h-4" />
               Back to Resources
+            </a>
             </Button>
-          </a>
         </div>
         <Footer />
       </div>

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
+﻿import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
 
 export type LanguageCode = "en" | "ta" | "te" | "hi" | "bn";
 
@@ -61,13 +61,13 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     // Products
     "products.heroEyebrow": "COMPLETE AQUACULTURE PLATFORM",
     "products.heroTitle": "Everything you need to run a smarter farm",
-    "products.heroSubtitle": "UpCheck brings together solar-powered IoT hardware, intelligent mobile analytics, and actionable farm insights in a single unified platform.",
+    "products.heroSubtitle": "Upcheck brings together solar-powered IoT hardware, intelligent mobile analytics, and actionable farm insights in a single unified platform.",
     "products.hardware": "Hardware",
     "products.software": "Software",
     "products.intelligence": "Intelligence",
     "products.traceability": "Traceability",
     "products.whyChooseTitle": "Why Choose Upcheck?",
-    "products.whyChooseSubtitle": "Discover how UpCheck transforms every pond into a connected, intelligent aquaculture ecosystem.",
+    "products.whyChooseSubtitle": "Discover how Upcheck transforms every pond into a connected, intelligent aquaculture ecosystem.",
 
     // Footer
     "footer.tagline": "Smart Technology. Smarter Shrimp Farming.",

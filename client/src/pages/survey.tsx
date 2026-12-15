@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { motion, AnimatePresence, useMotionValue, useTransform, useMotionTemplate } from "framer-motion";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -127,7 +127,7 @@ const SURVEYS_DATA: SurveyDetails[] = [
       {
         id: "ta_q1",
         question: "What software do you primarily use for farm record-keeping?",
-        options: ["Dedicated aquaculture app (like UpCheck)", "General sheets / Excel files", "Traditional paper logbooks", "No formal record-keeping"]
+        options: ["Dedicated aquaculture app (like Upcheck)", "General sheets / Excel files", "Traditional paper logbooks", "No formal record-keeping"]
       },
       {
         id: "ta_q2",
@@ -152,7 +152,7 @@ const WHY_PARTICIPATE_CARDS = [
   },
   {
     title: "Support Product Innovation",
-    description: "Directly influence the roadmap of UpCheck's next-generation sensors and automated feeding controllers. Your real-world feedback ensures that we build practical features that address actual challenges on the farm.",
+    description: "Directly influence the roadmap of Upcheck's next-generation sensors and automated feeding controllers. Your real-world feedback ensures that we build practical features that address actual challenges on the farm.",
     icon: Wrench
   },
   {
@@ -374,7 +374,7 @@ export default function Survey() {
                 }}
                 className="text-base md:text-lg text-white/85 max-w-2xl leading-relaxed font-medium"
               >
-                Your farming experience matters. Participate in UpCheck surveys to help us understand real-world challenges, improve our smart aquaculture solutions, and build technology that truly supports shrimp farmers.
+                Your farming experience matters. Participate in Upcheck surveys to help us understand real-world challenges, improve our smart aquaculture solutions, and build technology that truly supports shrimp farmers.
               </motion.p>
 
               <motion.div
@@ -540,7 +540,7 @@ export default function Survey() {
                 Why Your Feedback Matters
               </h2>
               <p className="text-slate-500 dark:text-slate-400 text-sm md:text-base font-medium leading-relaxed max-w-2xl mx-auto">
-                At UpCheck, every survey response helps us better understand the daily challenges faced by shrimp farmers. From water quality management to disease prevention and farm operations, your feedback enables us to build smarter tools, deliver meaningful insights, and create solutions that address real farming needs.
+                At Upcheck, every survey response helps us better understand the daily challenges faced by shrimp farmers. From water quality management to disease prevention and farm operations, your feedback enables us to build smarter tools, deliver meaningful insights, and create solutions that address real farming needs.
               </p>
             </motion.div>
 
@@ -770,7 +770,7 @@ export default function Survey() {
                 </h2>
                 
                 <p className="text-white/80 text-base md:text-lg leading-relaxed font-semibold max-w-2xl mx-auto">
-                  Every survey response contributes to building smarter technologies, improving farming practices, and supporting sustainable shrimp farming. Join the UpCheck community by sharing your insights today.
+                  Every survey response contributes to building smarter technologies, improving farming practices, and supporting sustainable shrimp farming. Join the Upcheck community by sharing your insights today.
                 </p>
 
                 <div className="pt-4 flex justify-center">

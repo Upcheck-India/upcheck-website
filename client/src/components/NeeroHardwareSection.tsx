@@ -117,14 +117,15 @@ export default function NeeroHardwareSection() {
 
             {/* Next Step CTA */}
             <div className="pt-2">
-              <Link href="/technology">
-                <Button 
+              <Button
+                asChild
                   className="bg-gradient-to-r from-[#00C9E4] to-[#0067B1] hover:from-[#00b5cd] hover:to-[#005a9c] text-white font-bold px-6 py-3 rounded-xl text-sm gap-2 shadow-lg shadow-[#0067B1]/20 hover:scale-105 active:scale-95 transition-all"
                 >
+                <Link href="/technology">
                   <span>See how Neero works</span>
                   <ArrowRight className="w-4 h-4" />
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </div>
           </motion.div>
 

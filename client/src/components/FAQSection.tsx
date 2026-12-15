@@ -18,7 +18,7 @@ const faqs = [
   },
   {
     question: "Where is Upcheck available?",
-    answer: "We are focused on India, and specifically on the Andhra Pradesh shrimp belt, which produces roughly 70–78% of the country's farmed shrimp and employs around 4 million people. Neerani works in English, Hindi, Bengali, Tamil, Telugu and Odia because that is where the ponds are. We would rather serve one region properly than claim coverage we do not have."
+    answer: "We are focused on India, and specifically on the Andhra Pradesh shrimp belt, which produces roughly 70–78% of the country's farmed shrimp and employs around 4 million people. The public Neerani app supports English, Hindi, Bengali, Tamil, Telugu and Odia. We would rather serve one region properly than claim coverage we do not have."
   },
   {
     question: "What does it cost?",
@@ -26,7 +26,7 @@ const faqs = [
   },
   {
     question: "Do I need to be good with technology to use it?",
-    answer: "No. Neerani is built for the person doing the morning round, not an office. One screen lets you log every pond in a single pass, it works in six languages, and it works without mobile signal. The app is free to download on Google Play, and we take farmers' feedback into each release."
+    answer: "No. Neerani is built for the person doing the morning round, not an office. You can log several ponds on one screen, even without a signal. Neerani supports seven languages, including Arabic. The app is free to download on Google Play, and we take farmers' feedback into each release."
   }
 ];
 

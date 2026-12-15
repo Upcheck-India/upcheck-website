@@ -1,0 +1,99 @@
+{
+  "play": "https://play.google.com/store/apps/details?id=com.upcheck.app",
+  "products": [
+    "/products",
+    1700,
+    null
+  ],
+  "normal": [
+    "/technology",
+    0,
+    null
+  ],
+  "back": [
+    "/products",
+    1700,
+    null
+  ],
+  "forward": [
+    "/technology",
+    0,
+    null
+  ],
+  "about": [
+    "/about",
+    0,
+    null
+  ],
+  "deep": [
+    "/products#neerani-features",
+    2784,
+    121
+  ],
+  "anchor": [
+    "/products#flow-title",
+    6552,
+    105
+  ],
+  "anchor-back": [
+    "/products#neerani-features",
+    2800,
+    105
+  ],
+  "anchor-forward": [
+    "/products#flow-title",
+    6552,
+    105
+  ],
+  "second-back": [
+    "/products#neerani-features",
+    2800,
+    105
+  ],
+  "after-back": [
+    "/technology",
+    0,
+    null
+  ],
+  "malformed": [
+    "/products#%E0%A4%A",
+    0,
+    null
+  ],
+  "bad-anchor": [
+    "/products#%ZZ",
+    0,
+    null
+  ],
+  "missing": [
+    "/products#missing-target",
+    0,
+    null
+  ],
+  "recovery": [
+    "/about",
+    0,
+    null
+  ],
+  "from-plain": [
+    "/products#neerani-features",
+    2800,
+    105
+  ],
+  "plain-back": [
+    "/products",
+    1400,
+    null
+  ],
+  "hash-forward": [
+    "/products#neerani-features",
+    2800,
+    105
+  ],
+  "encoded": [
+    "/products#neerani%2Dfeatures",
+    2800,
+    null
+  ],
+  "after-errors": []
+}
