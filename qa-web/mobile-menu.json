@@ -1,0 +1,53 @@
+{
+  "deep": [
+    "/products#neerani-features",
+    2784,
+    121
+  ],
+  "anchor": [
+    "/products#flow-title",
+    6552,
+    105
+  ],
+  "back": [
+    "/products#neerani-features",
+    2800,
+    105
+  ],
+  "fresh": [
+    "/technology",
+    0,
+    null
+  ],
+  "products": [
+    "/products",
+    0,
+    null
+  ],
+  "normal": [
+    "/technology",
+    0,
+    null
+  ],
+  "first": [
+    "/products#neerani-features",
+    2800,
+    105
+  ],
+  "second": [
+    "/products#flow-title",
+    6552,
+    105
+  ],
+  "back-again": [
+    "/products#neerani-features",
+    2800,
+    105
+  ],
+  "revisit": [
+    "/technology",
+    0,
+    null
+  ],
+  "after-errors": []
+}

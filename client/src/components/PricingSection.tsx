@@ -19,7 +19,7 @@ const plans = [
       "Workforce, tasks, inventory and finance",
       "Harvest planning, calculators and simulators",
       "Feed advisor and disease symptom checker",
-      "Exports, offline use, six languages",
+      "Exports, offline use, seven languages, including Arabic",
     ],
   },
   {
@@ -186,8 +186,8 @@ export default function PricingSection() {
                     </ul>
                   </div>
 
-                  <a href={plan.ctaHref} className="block">
                     <Button
+                      asChild
                       className="w-full font-bold"
                       variant={isActive ? "default" : "outline"}
                       style={
@@ -197,9 +197,10 @@ export default function PricingSection() {
                       }
                       data-testid={`button-plan-cta-${i}`}
                     >
+                    <a href={plan.ctaHref} className="block">
                       {plan.cta}
+                    </a>
                     </Button>
-                  </a>
                 </Card>
               </motion.div>
             );

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -190,7 +190,7 @@ export default function Events() {
               <span>Where Innovation Meets Industry</span>
             </div>
 
-            {/* Title with UpCheck signature gradient */}
+            {/* Title with Upcheck signature gradient */}
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-slate-900 tracking-tight mb-6 leading-tight">
               Events &{" "}
               <span

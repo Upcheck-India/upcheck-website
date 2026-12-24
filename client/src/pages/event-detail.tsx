@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+﻿import React, { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -487,7 +487,7 @@ export default function EventDetail() {
 
             {/* Right Col: Meet Upcheck & Organised by */}
             <div className="space-y-4">
-              {/* Meet UpCheck */}
+              {/* Meet Upcheck */}
               <div
                 style={{
                   background: "linear-gradient(135deg, #0067B1 0%, #00C9E4 100%)",
@@ -499,7 +499,7 @@ export default function EventDetail() {
                     <Award className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <p className="font-extrabold text-sm">Meet UpCheck</p>
+                    <p className="font-extrabold text-sm">Meet Upcheck</p>
                     <p className="text-white/80 text-xs">at Makeathon 7.0</p>
                   </div>
                 </div>
@@ -559,7 +559,7 @@ export default function EventDetail() {
             </div>
             <div>
               <h2 className="text-2xl font-extrabold text-slate-900">Industry Problem Statement</h2>
-              <p className="text-slate-500 text-sm">Presented by UpCheck</p>
+              <p className="text-slate-500 text-sm">Presented by Upcheck</p>
             </div>
           </div>
 
@@ -674,7 +674,7 @@ export default function EventDetail() {
           </h2>
 
           <p className="text-base md:text-lg text-white/90 mb-8 max-w-2xl mx-auto leading-relaxed">
-            UpCheck loves supporting student innovation. Reach out to explore sponsorship,
+            Upcheck loves supporting student innovation. Reach out to explore sponsorship,
             mentorship, or jury partnerships.
           </p>
 

@@ -135,7 +135,7 @@ We may update this policy as the Service changes. If a change materially affects
 
 ## 13. Language, and how to reach us
 
-The app is available in English, Hindi, Bengali, Tamil, Telugu and Odia. This policy is published in English, which is the authoritative version — legal terms translated loosely can change what a document means, and we would rather you have an accurate text you can ask us about than a comfortable one that is wrong. If anything here is unclear in any language, write to us and we will explain it.
+The Neerani app supports English, Hindi, Bengali, Tamil, Telugu, Odia and Arabic. This policy is published in English, which is the authoritative version — legal terms translated loosely can change what a document means, and we would rather you have an accurate text you can ask us about than a comfortable one that is wrong. If anything here is unclear in any language, write to us and we will explain it.
 
 Upcheck Technologies Private Limited
 Email: admin@upcheck.in

@@ -29,68 +29,70 @@ export const traceabilityPlaceholderImg = "/attached_assets/traceability-placeho
 
 export const detailedSections = [
   {
-    name: "Pond Monitoring & Daily Log",
+    name: "Log a morning round",
     icon: IconPond,
     description:
-      "Every pond's working record in one place — dissolved oxygen, pH, temperature and salinity, feed given by meal, tray residue, mortality and treatments. A multi-pond grid lets one person log the whole farm in a single morning round.",
+      "Select a pond and crop cycle, then work through several ponds in one pass, even without a signal.",
     points: [
-      "Log the whole farm in one pass, not pond by pond",
-      "Works offline at the pond bank and syncs when signal returns",
-      "Weekly chemistry, plankton and Vibrio counts in the same record",
+      "Record dissolved oxygen, pH, temperature and salinity",
+      "Log plankton counts, including green algae, for each pond",
+      "Log each feed meal, tray leftovers and mortality",
+      "Sync your entries when the connection returns",
     ],
   },
   {
-    name: "Feed Advisor",
+    name: "Track growth and adjust feed",
     icon: IconFeedTray,
     description:
-      "How much to feed today, adjusted for tray residue, water conditions and molt stage. Where the readings are thin the advisor returns a range instead of a falsely precise number, and says what to go and measure.",
+      "Compare sample weights over time and check the feeding trays before you plan the next meal.",
     points: [
-      "Tray-residue adjusted, so uneaten feed stops becoming ammonia",
-      "Lunar molt windows factored into the daily ration",
-      "States what each recommendation was computed from",
+      "Track average body weight and growth rate",
+      "Review feed guidance based on tray residue, water conditions and moulting",
+      "See which readings to take when the app needs more information",
     ],
   },
   {
-    name: "Cycle Economics & Reckoning",
-    icon: IconRupee,
-    description:
-      "Feed conversion ratio, survival rate, cost per kilo, break-even count band, margin and return — computed from the record you kept all cycle, not estimated in a spreadsheet after harvest.",
-    points: [
-      "Costs and feed attributed to the crop, not the farm in general",
-      "Break-even priced against count bands, the way buyers actually pay",
-      "Dealer credit tracked as a balance instead of remembered",
-    ],
-  },
-  {
-    name: "Disease Risk & Responsible Treatment",
+    name: "Follow up on health concerns",
     icon: IconShrimp,
     description:
-      "A symptom checker that ranks likely causes from what you can actually see — on the animal, in its behaviour, in the water — instead of a guess from a WhatsApp group. Paired with a banned-substance warning at the moment a treatment is recorded.",
+      "Review unusual water readings and mortality alerts alongside the pond’s health history.",
     points: [
-      "Ranked candidates from observable signs, not a single guess",
-      "Warns on export-banned substances before they go in the water",
-      "Treatment history kept per pond for audit and certification",
+      "Check symptoms against the disease guide",
+      "Record microbiology test results and review past Vibrio counts",
+      "Record disease observations, chemical use and treatments",
+      "Review warnings about banned substances before treatment",
+      "Consult a veterinary professional for diagnosis and treatment",
+    ],
+  },
+  {
+    name: "Plan harvest and check returns",
+    icon: IconRupee,
+    description:
+      "Compare the value of another week of growth with the extra feed cost and risk of keeping the crop in the pond.",
+    points: [
+      "Track income and expenses by pond and crop cycle",
+      "Record partial and final harvests",
+      "Review cost per kilo, break-even count and profit margin",
     ],
   },
 ];
 
-// Everything else in the app, beyond the four headline workflows above.
 export const alsoInNeerani = [
-  { title: "Daily and feed logs", text: "The morning round and every meal, logged pond by pond or across the farm in one pass." },
-  { title: "Alerts on the home screen", text: "Anything abnormal shows up plainly the moment the app opens, not buried in a chart." },
-  { title: "Workforce and tasks", text: "Assign jobs, track attendance, and have a manager verify the work was done." },
-  { title: "Inventory", text: "Feed, chemicals and probiotics drawn down as they are used, flagged before they run out." },
-  { title: "Finance", text: "Expenses and income by pond and crop, plus the credit taken from feed dealers." },
-  { title: "Harvest planning and records", text: "Partial and final harvests, count per kilo, buyer and price, planned ahead and logged after." },
-  { title: "Calculators and simulators", text: "Change feed rate, price or stocking density and see the effect on profit before committing." },
-  { title: "Exports", text: "The farm record leaves the app in a file an accountant, buyer or certifier can read." },
+  { title: "Aeration", text: "Check overnight oxygen needs, aeration capacity and running costs." },
+  { title: "Calculators", text: "Estimate daily feed and compare growth and harvest scenarios." },
+  { title: "Inventory", text: "Track feed, chemicals and probiotics and see when stock runs low." },
+  { title: "Dealer credit", text: "Track credit balances, interest and repayments." },
+  { title: "Tasks", text: "Assign work to team members and verify completed tasks." },
+  { title: "Attendance", text: "Record who worked each day and track leave." },
+  { title: "Team access", text: "Set who can log rounds, view financial records or read reports." },
+  { title: "Reports", text: "Export selected pond, crop and financial records to share with your team." },
 ];
 
 export const reasons = [
   {
     title: "It speaks the shrimp belt's languages",
     description:
-      "Every screen, label and warning exists in six languages — English, Hindi, Bengali, Tamil, Telugu and Odia. The person who walks the pond bank at dawn is rarely the person who reads English.",
+      "Choose from seven languages including Arabic, Bengali, English, Hindi, Odia, Tamil and Telugu.",
     icon: IconLanguages,
   },
   {
@@ -131,7 +133,7 @@ export const flowNodes = [
     step: "04",
     icon: IconPhoneApp,
     title: "In your hand",
-    text: "Neerani turns the record into alerts and guidance — offline at the pond bank, in six languages.",
+    text: "Neerani turns the record into alerts and guidance — offline at the pond bank, in seven languages, including Arabic.",
   },
 ];
 

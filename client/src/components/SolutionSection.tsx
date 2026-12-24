@@ -206,7 +206,7 @@ export default function SolutionSection() {
                 </p>
 
                 <p>
-                  <span className="text-white font-semibold">Neerani</span>, the farm-management app, is now free to download on Google Play. It holds every pond&rsquo;s water, feed, growth, health and money records — offline at the pond bank, in six languages — and reads that record back as feeding guidance, disease risk and a cycle-end reckoning in FCR, survival and cost per kilo.
+                  <span className="text-white font-semibold">Neerani</span>, the farm-management app, is free to download on Google Play. It holds every pond&rsquo;s water, feed, growth, health and money records — offline at the pond bank, in seven languages, including Arabic — and turns those records into feeding guidance, health-risk checks and farm economics.
                 </p>
 
                 <p>
@@ -224,15 +224,16 @@ export default function SolutionSection() {
                   Neerani app and Neero sensor
                 </span>
 
-                <Link href="/products">
-                  <Button 
+                  <Button
+                    asChild
                     size="sm" 
                     className="bg-white hover:bg-slate-50 text-[#0067B1] font-bold px-4 py-2 rounded-xl text-xs gap-1.5 shadow-md hover:scale-105 active:scale-95 transition-all border-none"
                   >
+                  <Link href="/products">
                     <span>Explore Platform</span>
                     <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
                   </Button>
-                </Link>
               </div>
 
             </motion.div>

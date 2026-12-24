@@ -1,4 +1,4 @@
-import { useRef } from "react";
+﻿import { useRef } from "react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -184,17 +184,17 @@ export default function Products() {
                     Software
                   </Badge>
                   <h3 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 leading-tight">
-                    UpCheck Mobile Application
+                    Upcheck Mobile Application
                   </h3>
                   <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-medium">
-                    Neerani is where the whole farm is recorded: water readings, feed by meal, tray leftovers, deaths, treatments, stock and money. It works without signal at the pond bank, in six languages, and turns the record into feeding guidance and disease-risk checks that show what they were worked out from. Once Neero ships, its readings will flow into the same app.
+                    Record each pond’s water quality, feed, growth and costs in Neerani. Log your rounds offline in seven languages, including Arabic. Your records sync when you reconnect.
                   </p>
 
                   <div className="space-y-3 pt-2">
                     {[
-                      "Instant alerts for critical pH & Dissolved Oxygen thresholds",
-                      "Automated molting window predictions & feeding guidance",
-                      "Multi-farm & multi-pond synchronized management in real time",
+                      "Alerts for abnormal water readings and pond health risks",
+                      "Sampling, tray-residue and water-condition feed guidance",
+                      "Multi-farm and multi-pond management",
                     ].map((feature, i) => (
                       <div key={i} className="flex items-start gap-3 text-slate-700 text-sm md:text-base font-medium">
                         <div className="w-5 h-5 rounded-full bg-cyan-50 border border-cyan-200 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -206,15 +206,16 @@ export default function Products() {
                   </div>
 
                   <div className="pt-3 flex flex-wrap items-center gap-4">
-                    <a href="/download">
                       <Button
+                        asChild
                         className="gap-2 shadow-md hover:scale-105 active:scale-95 transition-all duration-300 text-white font-bold h-11 px-6 rounded-2xl"
                         style={{ background: "linear-gradient(90deg, #00C9E4 0%, #0067B1 100%)", border: "none" }}
                       >
+                        <a href="/download">
                         <span>Get the App</span>
                         <ArrowRight className="w-4 h-4" />
+                        </a>
                       </Button>
-                    </a>
                   </div>
                 </div>
 
@@ -230,7 +231,7 @@ export default function Products() {
                       </div>
                       <img
                         src={appScreenshotImg}
-                        alt="UpCheck Mobile Application Interface"
+                        alt="Upcheck Mobile Application Interface"
                         className="w-full h-full object-cover object-top"
                       />
                       <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent pointer-events-none z-20" />
@@ -251,8 +252,7 @@ export default function Products() {
                 What Neerani does on a working farm
               </h2>
               <p className="mt-3 text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-                Neerani is a shrimp farm manager: the daily record of every pond, and the tools for running the farm
-                as a business around it.
+                Follow a crop from stocking to harvest and use each round’s readings to plan the next one.
               </p>
             </div>
 
@@ -282,7 +282,7 @@ export default function Products() {
             </div>
 
             <div className="js-reveal rounded-3xl bg-slate-900 dark:bg-slate-950 p-7 md:p-10">
-              <h3 className="text-2xl font-bold text-white">And the rest of running the farm</h3>
+              <h3 className="text-2xl font-bold text-white">Planning, teamwork and reports</h3>
               <dl className="js-also-grid mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-7">
                 {alsoInNeerani.map((item) => (
                   <div key={item.title} className="js-also-item border-t border-white/15 pt-4">
@@ -472,7 +472,7 @@ export default function Products() {
                     Transforming Every Pond into Actionable Insights
                   </h3>
                   <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-medium">
-                    UpCheck continuously collects and analyzes critical pond data through its solar-powered IoT device,
+                    Upcheck continuously collects and analyzes critical pond data through its solar-powered IoT device,
                     enabling farmers to monitor pond health, optimize operations, and make smarter decisions. Our
                     intelligent tracking system works silently in the background, providing real-time insights that improve
                     productivity and reduce farming risks.
@@ -545,28 +545,30 @@ export default function Products() {
 
                   <div className="flex flex-wrap justify-center items-center gap-6">
                     <Magnetic>
-                      <a href="/contact?subject=demo">
                         <Button
+                          asChild
                           size="lg"
                           className="relative gap-2 font-semibold shadow-lg bg-white text-[#0067B1] hover:bg-slate-50 hover:text-[#005a9c] hover:scale-105 active:scale-95 group overflow-hidden border-none"
                         >
+                        <a href="/contact?subject=demo">
                           <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-cyan-500/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out pointer-events-none" />
                           Request a Demo
                           <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
+                        </a>
                         </Button>
-                      </a>
                     </Magnetic>
 
                     <Magnetic>
-                      <a href="/contact">
                         <Button
+                          asChild
                           size="lg"
                           variant="outline"
                           className="border-white/30 text-white bg-transparent hover:bg-white/10 hover:border-white/50 hover:scale-105 active:scale-95 hover:shadow-lg transition-all duration-300"
                         >
+                        <a href="/contact">
                           View Contact Options
+                        </a>
                         </Button>
-                      </a>
                     </Magnetic>
                   </div>
                 </div>

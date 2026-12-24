@@ -18,7 +18,7 @@ export const ROUTES: Record<string, RouteMetadata> = {
   "/": {
     title: "Upcheck - Reinventing Aquaculture",
     description:
-      "Revolutionary aquaculture technology platform for real-time monitoring, disease prediction, and smart feeding solutions for shrimp farmers.",
+      "Manage shrimp and fish farms with Neerani. Log pond readings offline, plan feeds and track costs in seven languages, including Arabic.",
     canonical: `${SITE_ORIGIN}/`,
     ogImage: DEFAULT_OG_IMAGE,
     lastmod: "2026-03-01",
@@ -34,7 +34,7 @@ export const ROUTES: Record<string, RouteMetadata> = {
   "/products": {
     title: "Products · Upcheck",
     description:
-      "Explore Neerani mobile aquaculture software and Neero IoT water quality monitoring hardware engineered for shrimp farmers.",
+      "Explore Neerani for offline pond logging in seven languages including Arabic, and learn about the Neero water quality sensor in development.",
     canonical: `${SITE_ORIGIN}/products`,
     ogImage: DEFAULT_OG_IMAGE,
     lastmod: "2026-03-01",
@@ -42,7 +42,7 @@ export const ROUTES: Record<string, RouteMetadata> = {
   "/download": {
     title: "Get Neerani — free on Google Play · Upcheck",
     description:
-      "Neerani, the shrimp farm manager app, is now available on Google Play. Free to download on Android — works offline at the pond bank, in six languages.",
+      "Download Neerani free on Google Play. Log shrimp pond readings offline and manage your farm in seven languages, including Arabic.",
     canonical: `${SITE_ORIGIN}/download`,
     ogImage: DEFAULT_OG_IMAGE,
     lastmod: "2026-03-01",
@@ -50,7 +50,7 @@ export const ROUTES: Record<string, RouteMetadata> = {
   "/app": {
     title: "Get Neerani — free on Google Play · Upcheck",
     description:
-      "Neerani, the shrimp farm manager app, is now available on Google Play. Free to download on Android — works offline at the pond bank, in six languages.",
+      "Download Neerani free on Google Play. Log shrimp pond readings offline and manage your farm in seven languages, including Arabic.",
     canonical: `${SITE_ORIGIN}/download`,
     ogImage: DEFAULT_OG_IMAGE,
     lastmod: "2026-03-01",
